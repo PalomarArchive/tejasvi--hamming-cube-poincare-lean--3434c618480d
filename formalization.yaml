@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The L¹ Poincaré constant of the Hamming cube"
+  description: >-
+    A Lean 4 and Mathlib proof that the L¹ Poincaré constant of the Hamming cube is √(π/2):
+    for every dimension n and every function f from {−1, 1}ⁿ to the reals,
+    E|f − Ef| ≤ √(π/2) E|∇f|, where E is the uniform average and |∇f| is the Euclidean length
+    of the vector of half differences (f(x) − f(x⁽ʲ⁾))/2, with x⁽ʲ⁾ the point x with its j-th
+    coordinate changed; and every constant that works in all dimensions at once is at least
+    √(π/2). Ben Efraim and Lust-Piquard proved the inequality with the constant π/2 (π/4 in their
+    normalization);
+    Ivanisvili, Li, van Handel and Volberg proved that the best constant is smaller than π/2
+    and asked whether it equals √(π/2). By the central limit theorem the inequality passes to
+    Gauss space, where √(π/2) is sharp, so no smaller constant works in all dimensions. The
+    statement proved here is Theorem 1.1 of the formalized paper, without the theorem's explicit
+    constants for fixed n. The
+    upper bound goes through an integral of first absolute moments of sums of independent
+    biased random signs, with this integral written as an integral over frequencies; the lower bound uses the
+    central limit theorem on the cube, derived from Lévy's continuity theorem in Mathlib. The
+    proofs use only Lean's three standard axioms and no native computation (no native_decide
+    or implemented_by).
+  authors:
+    - "Tejasvi Singh Tomar"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tejasvi Singh Tomar"
+
+classification:
+  arxiv: [math.PR, math.FA, math.CO]
+  msc2020: [60E15, 06E30, 60E10, 68V20]
+
+sources:
+  - title: "The L¹ Poincaré constant of the Hamming cube"
+    authors:
+      - "Tejasvi Singh Tomar"
+    id: "doi:10.5281/zenodo.24644680"
+    type: paper
+    location: "https://doi.org/10.5281/zenodo.24644680"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The paper and this formalization have the same author. The DOI is that of version 4 of
+      the paper, whose numbering is used here (some Lean docstrings use the first version's numbering); the concept DOI of all versions is
+      10.5281/zenodo.23524863 (its first version is the earlier paper on the bound 71/50). The
+      paper is a preprint and has not been peer reviewed. Section 7 of the paper describes
+      this Lean project. The Lean project proves Theorem 1.1, C = √(π/2),
+      in the form of the inequality with the constant √(π/2), which gives C ≤ √(π/2)
+      (Poincare11b.poincare_L1_sharp), and the value of the
+      best constant (Poincare11b.C11a_eq); the explicit constants c_n < √(π/2) of Theorem 1.1
+      for fixed n are not formalized.
+  - title: "Improving constant in end-point Poincaré inequality on Hamming cube"
+    authors:
+      - "Paata Ivanisvili"
+      - "Dong Li"
+      - "Ramon van Handel"
+      - "Alexander Volberg"
+    id: "arXiv:1811.05584"
+    type: paper
+    location: "https://arxiv.org/abs/1811.05584"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Proves that the L¹ Poincaré constant of the Hamming cube is smaller than π/2 and asks
+      whether it equals √(π/2).
+  - title: "Poincaré type inequalities on the discrete cube and in the CAR algebra"
+    authors:
+      - "L. Ben Efraim"
+      - "F. Lust-Piquard"
+    id: "doi:10.1007/s00440-007-0094-x"
+    type: paper
+    location: "Probab. Theory Related Fields 141 (2008), 569–602"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      The inequality with the constant π/2 (stated there as π/4, for a gradient without
+      the factor 1/2).
+  - title: "Sharpening the gap between L1 and L2 norms"
+    authors:
+      - "Paata Ivanisvili"
+      - "Yonathan Stone"
+    id: "arXiv:2407.04835"
+    type: paper
+    location: "https://arxiv.org/abs/2407.04835"
+    relationship: background
+    author_endorsement: not-contacted
+    note: >-
+      Corollary 3 gives the bound π/2 − 1.3 · 10⁻⁴ for the constant.
+
+related_formalizations:
+  - id: "https://github.com/tejasvi/hamming-cube-poincare/tree/3acfd50db9c0bde9f3f80f08f254236f07416782/lean/sharp"
+    relationship: other
+    note: >-
+      The same Lean project, before the port to Lean's module system: directory lean/sharp
+      of tejasvi/hamming-cube-poincare, tag v3 (the paper cites this repository under its
+      former name hamming-cube-poincare-v2, and GitHub redirects that name). The port gives
+      each source file a module header, public imports and an @[expose] public section, and
+      changes nothing else in the proofs.
+  - id: "https://github.com/tejasvi/hamming-cube-poincare/tree/3acfd50db9c0bde9f3f80f08f254236f07416782/lean"
+    relationship: adapts
+    note: >-
+      The author's earlier Lean project for the bound 71/50 (from the first version of the
+      paper, doi:10.5281/zenodo.23524864), in the directory lean outside lean/sharp. The modules in Poincare11a/ are ported copies of
+      the earlier project's modules; they provide the definitions and the reduction.
+
+status:
+  scope: >-
+    Formalized: the L¹ Poincaré inequality on the Hamming cube with the constant √(π/2),
+    for every dimension and every real-valued function (Poincare11b.poincare_L1_sharp),
+    and the equality of the best constant with √(π/2) (Poincare11b.C11a_eq). Along the
+    way the formal proof establishes the first inequality of Theorem 2.2 of the paper (in a
+    normalized form), equation (4.5), Corollary 4.7, the frequency form of Theorem 6.1,
+    Lemma 6.6, and Corollary 6.7, which are not compared; separately it proves the value
+    J(e_1) = 1 of Remark 2.3(i) (Poincare11a.J_e1). Not formalized, in particular: Theorem
+    4.1, Theorem 3.6 and its corollaries, the constants c_n, the second inequality of
+    Theorem 2.2, Theorem 6.1 beyond its frequency form, the transfer of Section 5 for g′
+    only uniformly continuous, the strict inequalities in Lemmas 4.5 and 4.6, the other
+    remarks, and Appendix A of the paper.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: "Poincare11b.poincare_L1_sharp"
+      file: "Poincare11b/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+    - declaration: "Poincare11b.C11a_eq"
+      file: "Poincare11b/LB3.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Generative AI tools (publicly available models) were used to write this Lean
+        formalization.
+
+fidelity:
+  divergences: >-
+    The cube {−1, 1}ⁿ is encoded as Fin n → Bool, with true for +1 and false for −1, and
+    flipping a coordinate is Boolean negation; no definition used by the statements depends
+    on which value stands for +1. The best constant C11a is the infimum (sInf) of the set of constants C for
+    which the inequality holds in all dimensions. In Mathlib the infimum of a set of reals
+    is 0 if the set is empty or not bounded below; since √(π/2) ≠ 0, C11a_eq also shows that
+    the set of constants is nonempty and bounded below, so that every constant that works in
+    all dimensions is at least √(π/2). The statements allow n = 0, where both sides are 0; the paper takes
+    n ≥ 1, and the case n = 0 does not change the set of constants.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    The proofs are checked by Lean's kernel. The only sorry terms are the proofs of the two
+    theorems in Challenge.lean (sorry_count counts the project's proofs), and no source file declares an axiom or
+    uses native_decide or implemented_by outside comments.
+    Axioms.lean reports propext, Classical.choice and Quot.sound for each main theorem. On
+    the build machine (16 cores), lake comparator with comparator.json built and exported
+    Challenge and Solution in its sandbox, found that the statements and the definitions they
+    use are identical and that the axioms are limited to propext, Classical.choice and
+    Quot.sound, and replayed the Solution export through nanoda and Lean's kernel, which both
+    accepted it (about 2 minutes in all). With --paranoid, it was also accepted by lean4lean,
+    con-leche, con-ron and Lean's paranoid kernel. Three negative controls are rejected by
+    lake comparator: a Solution in which the proof of C11a_eq is replaced by sorry ("Illegal
+    axiom detected: 'sorryAx'"), a Challenge in which C11a_eq states √(π/3) ("Challenge and
+    solution theorem statement do not match: 'Poincare11b.C11a_eq'"), and a Challenge in
+    which the copy of gradNorm uses fourth powers instead of squares ("Const does not match
+    between challenge and target 'Poincare11a.gradNorm'").
+
+alignment:
+  namespace: "Poincare11b"
+  statements:
+    - source: "Theorem 1.1, the bound C ≤ √(π/2): E|f − Ef| ≤ √(π/2) E|∇f| for every n and every f"
+      lean: "Poincare11b.poincare_L1_sharp"
+      module: "Poincare11b.Main"
+      status: proved
+    - source: "Theorem 1.1, C = √(π/2)"
+      lean: "Poincare11b.C11a_eq"
+      module: "Poincare11b.LB3"
+      status: proved
